@@ -1,0 +1,154 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --neu-bg: #e0e5ec;
+        --neu-light: #ffffff;
+        --neu-dark: #a3b1c6;
+        --neu-primary: #4f46e5;
+    }
+
+    body {
+        background-color: var(--neu-bg) !important;
+    }
+
+    /* Soft Neumorphic Card */
+    .neu-card {
+        background: var(--neu-bg);
+        border-radius: 40px;
+        border: none;
+        box-shadow: 20px 20px 60px var(--neu-dark),
+            -20px -20px 60px var(--neu-light);
+        padding: 50px;
+        margin-top: 2rem;
+    }
+
+    /* Label Styling */
+    .neu-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #718096;
+        margin-left: 10px;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: block;
+    }
+
+    /* Inset/Sunken Input Fields */
+    .neu-input {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 12px;
+        box-shadow: inset 6px 6px 12px var(--neu-dark),
+            inset -6px -6px 12px var(--neu-light);
+        padding: 12px 20px;
+        color: #4a5568;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .neu-input:focus {
+        outline: none;
+        box-shadow: inset 3px 3px 6px var(--neu-dark),
+            inset -3px -3px 6px var(--neu-light);
+        color: var(--neu-primary);
+    }
+
+    /* Neumorphic Update Button */
+    .btn-neu-update {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 15px;
+        padding: 15px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--neu-primary);
+        box-shadow: 6px 6px 12px var(--neu-dark),
+            -6px -6px 12px var(--neu-light);
+        transition: all 0.2s ease;
+        margin-top: 20px;
+    }
+
+    .btn-neu-update:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-neu-update:active {
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+        transform: scale(0.98);
+    }
+
+    .back-btn {
+        color: #718096;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        color: var(--neu-primary);
+    }
+</style>
+
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-8 col-lg-6">
+
+        <div class="mb-4">
+            <a href="javascript:history.back()" class="back-btn fade-in">
+                <i class="bi bi-arrow-left-circle"></i> Cancel & Return
+            </a>
+        </div>
+
+        <div class="card neu-card fade-in">
+            <div class="text-center mb-5">
+                <h3 class="fw-bold" style="color: #4a5568; letter-spacing: -1px;">Edit Business Record</h3>
+                <p class="text-muted small">Update product transaction data in the system node</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-4">
+                    <label class="neu-label">Product Name</label>
+                    <input name="product_name" value="{{ record.product_name }}" class="form-control neu-input"
+                        required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="neu-label">Customer Name</label>
+                    <input name="customer_name" value="{{ record.customer_name }}" class="form-control neu-input"
+                        required>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label class="neu-label">Quantity</label>
+                        <input name="quantity" value="{{ record.quantity }}" class="form-control neu-input" required>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label class="neu-label">Unit Price (₹)</label>
+                        <input name="price" value="{{ record.price }}" class="form-control neu-input" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="neu-label">Date of Entry</label>
+                    <input name="date" type="date" value="{{ record.date|date:'Y-m-d' }}" class="form-control neu-input"
+                        required>
+                </div>
+
+                <button class="btn btn-neu-update w-100">
+                    <i class="bi bi-arrow-repeat me-2"></i> Update Intelligence
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

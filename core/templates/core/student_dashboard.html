@@ -1,0 +1,292 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --dash-bg: #f0f4f8;
+        --dash-card: #ffffff;
+        --dash-primary: #4f46e5;
+        --dash-success: #10b981;
+        --dash-warning: #f59e0b;
+        --dash-shadow: rgba(149, 157, 165, 0.1);
+    }
+
+    /* Page Header Section */
+    .dashboard-header {
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .welcome-text {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #1e293b;
+        letter-spacing: -1px;
+    }
+
+    /* Smart Statistic Cards */
+    .stat-card {
+        background: var(--dash-card);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 24px;
+        padding: 1.5rem;
+        box-shadow: 0 10px 25px var(--dash-shadow);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(149, 157, 165, 0.2);
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+    }
+
+    .icon-blue {
+        background: rgba(79, 70, 229, 0.1);
+        color: var(--dash-primary);
+    }
+
+    .icon-green {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--dash-success);
+    }
+
+    .icon-orange {
+        background: rgba(245, 158, 11, 0.1);
+        color: var(--dash-warning);
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .stat-value {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #1e293b;
+        margin: 0.5rem 0;
+    }
+
+    /* Action Button Styling */
+    .btn-dashboard-action {
+        background: var(--dash-primary);
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 14px;
+        font-weight: 700;
+        box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn-dashboard-action:hover {
+        background: #4338ca;
+        box-shadow: 0 15px 25px rgba(79, 70, 229, 0.3);
+        color: white;
+        transform: scale(1.02);
+    }
+
+    /* Chart Container Styling */
+    .chart-card {
+        background: var(--dash-card);
+        border-radius: 24px;
+        padding: 2rem;
+        box-shadow: 0 10px 25px var(--dash-shadow);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .chart-title {
+        font-weight: 800;
+        color: #1e293b;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* Insights Card Styling */
+    .insights-card {
+        border: none;
+        border-radius: 24px;
+        box-shadow: 0 10px 25px var(--dash-shadow);
+    }
+</style>
+
+<div class="dashboard-header d-flex justify-content-between align-items-center">
+    <div>
+        <h2 class="welcome-text mb-1">Student Analytics</h2>
+        <p class="text-muted">Welcome, <strong>{{ user.first_name|default:user.username }}</strong>. System status:
+            <span class="text-success fw-bold small">● Active</span>
+        </p>
+    </div>
+    <div>
+        <a href="{% url 'student_list' %}" class="btn-dashboard-action">
+            <i class="bi bi-person-lines-fill"></i>
+            Manage Records
+        </a>
+    </div>
+</div>
+
+<!-- Stats Row -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon icon-blue">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <span class="stat-label">Total Enrollment</span>
+            <h2 class="stat-value">{{ total_students }}</h2>
+            <div class="progress" style="height: 6px; border-radius: 10px;">
+                <div class="progress-bar" role="progressbar"
+                    style="width: 100%; background-color: var(--dash-primary);"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon icon-green">
+                <i class="bi bi-graph-up-arrow"></i>
+            </div>
+            <span class="stat-label">Avg Academic Marks</span>
+            <h2 class="stat-value">{{ average_marks }}%</h2>
+            <div class="progress" style="height: 6px; border-radius: 10px;">
+                <div class="progress-bar" role="progressbar"
+                    style="width: {{ average_marks }}%; background-color: var(--dash-success);"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon icon-orange">
+                <i class="bi bi-calendar-check"></i>
+            </div>
+            <span class="stat-label">Avg Attendance</span>
+            <h2 class="stat-value">{{ average_attendance }}%</h2>
+            <div class="progress" style="height: 6px; border-radius: 10px;">
+                <div class="progress-bar" role="progressbar"
+                    style="width: {{ average_attendance }}%; background-color: var(--dash-warning);"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI Insights Section -->
+<div class="card insights-card shadow p-4 mb-4">
+    <h5 class="fw-bold mb-3">🤖 AI Insights</h5>
+
+    {% if insights %}
+    {% for insight in insights %}
+    <div class="alert alert-info mb-2">
+        <i class="bi bi-info-circle-fill me-2"></i> {{ insight }}
+    </div>
+    {% endfor %}
+    {% else %}
+    <p class="text-muted">No insights available yet.</p>
+    {% endif %}
+</div>
+
+<!-- Charts Row -->
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="chart-card">
+            <h5 class="chart-title"><i class="bi bi-bar-chart-line text-primary"></i> Marks Analysis</h5>
+            <canvas id="marksChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="chart-card">
+            <h5 class="chart-title"><i class="bi bi-activity text-success"></i> Attendance Trends</h5>
+            <canvas id="attendanceChart"></canvas>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const studentNames = {{ student_names| safe }};
+    const marksData = {{ marks_data| safe }};
+    const attendanceData = {{ attendance_data| safe }};
+
+    const commonOptions = {
+        responsive: true,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                grid: { display: false }
+            },
+            x: {
+                grid: { display: false }
+            }
+        }
+    };
+
+    // Marks Chart (Bar)
+    new Chart(document.getElementById('marksChart'), {
+        type: 'bar',
+        data: {
+            labels: studentNames,
+            datasets: [{
+                label: 'Marks',
+                data: marksData,
+                backgroundColor: 'rgba(79, 70, 229, 0.6)',
+                borderColor: '#4f46e5',
+                borderWidth: 2,
+                borderRadius: 8,
+            }]
+        },
+        options: commonOptions
+    });
+
+    // Attendance Chart (Line)
+    new Chart(document.getElementById('attendanceChart'), {
+        type: 'line',
+        data: {
+            labels: studentNames,
+            datasets: [{
+                label: 'Attendance %',
+                data: attendanceData,
+                borderColor: '#10b981',
+                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: '#10b981',
+                pointRadius: 4
+            }]
+        },
+        options: commonOptions
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    /* Specific overrides for the Login page to ensure perfect neumorphic depth */
+    .neu-card {
+        background: var(--neu-bg);
+        border-radius: 30px;
+        border: none;
+        box-shadow: 20px 20px 60px var(--neu-dark),
+            -20px -20px 60px var(--neu-light);
+        padding: 40px;
+    }
+
+    .neu-input {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 12px;
+        box-shadow: inset 6px 6px 12px var(--neu-dark),
+            inset -6px -6px 12px var(--neu-light);
+        padding: 12px 20px;
+        transition: all 0.3s ease;
+        color: #444;
+    }
+
+    .neu-input:focus {
+        outline: none;
+        box-shadow: inset 2px 2px 5px var(--neu-dark),
+            inset -2px -2px 5px var(--neu-light);
+        background: var(--neu-bg);
+    }
+
+    .btn-neu-submit {
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 12px;
+        font-weight: 700;
+        box-shadow: 6px 6px 12px rgba(79, 70, 229, 0.3),
+            -6px -6px 12px var(--neu-light);
+        transition: all 0.2s ease;
+    }
+
+    .btn-neu-submit:active {
+        transform: scale(0.97);
+        box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.2);
+    }
+</style>
+
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-5 col-lg-4">
+        <div class="card neu-card fade-in">
+            <div class="text-center mb-4">
+                <!-- Branding Icon -->
+                <div class="d-inline-block p-3 mb-3"
+                    style="border-radius: 20px; background: var(--neu-bg); box-shadow: 4px 4px 8px var(--neu-dark), -4px -4px 8px var(--neu-light);">
+                    <i class="bi bi-shield-lock-fill fs-2 text-primary"></i>
+                </div>
+                <h3 class="fw-bold">Welcome Back</h3>
+                <p class="text-muted small">Please enter your details</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-4">
+                    <label class="form-label small fw-bold ps-2 text-secondary">Username</label>
+                    <input type="text" name="username" class="form-control neu-input" placeholder="Enter username"
+                        required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label small fw-bold ps-2 text-secondary">Password</label>
+                    <input type="password" name="password" class="form-control neu-input" placeholder="••••••••"
+                        required>
+                </div>
+
+                <button class="btn btn-neu-submit w-100 mt-2">
+                    Login to SDMS
+                </button>
+            </form>
+
+            <div class="text-center mt-5">
+                <p class="mb-0 text-secondary">New user?</p>
+                <a href="{% url 'signup' %}" class="fw-bold text-decoration-none"
+                    style="color: var(--primary-color);">Create account</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

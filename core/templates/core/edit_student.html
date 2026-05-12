@@ -1,0 +1,214 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --neu-bg: #e0e5ec;
+        --neu-light: #ffffff;
+        --neu-dark: #a3b1c6;
+        --neu-primary: #4f46e5;
+        --neu-success: #10b981;
+    }
+
+    body {
+        background-color: var(--neu-bg) !important;
+    }
+
+    /* Soft Card */
+    .neu-card {
+        background: var(--neu-bg);
+        border-radius: 40px;
+        border: none;
+        box-shadow: 20px 20px 60px var(--neu-dark),
+            -20px -20px 60px var(--neu-light);
+        padding: 50px;
+    }
+
+    /* Enhanced Sunken Input Groups */
+    .neu-input-group {
+        position: relative;
+        display: flex;
+        align-items: center;
+        background: var(--neu-bg);
+        border-radius: 15px;
+        box-shadow: inset 6px 6px 12px var(--neu-dark),
+            inset -6px -6px 12px var(--neu-light);
+        padding: 0 15px;
+        transition: all 0.3s ease;
+    }
+
+    .neu-input-group i {
+        color: #a0aec0;
+        font-size: 1.1rem;
+        transition: color 0.3s ease;
+    }
+
+    .neu-input {
+        background: transparent;
+        border: none;
+        padding: 15px 10px;
+        color: #4a5568;
+        width: 100%;
+        font-weight: 500;
+    }
+
+    .neu-input:focus {
+        outline: none;
+    }
+
+    /* Highlight icon color on focus */
+    .neu-input-group:focus-within i {
+        color: var(--neu-primary);
+    }
+
+    .neu-input-group:focus-within {
+        box-shadow: inset 2px 2px 5px var(--neu-dark),
+            inset -2px -2px 5px var(--neu-light);
+    }
+
+    .neu-label {
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: #718096;
+        margin-left: 5px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        display: block;
+    }
+
+    /* Update Button */
+    .btn-neu-update {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 16px;
+        padding: 18px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--neu-success);
+        box-shadow: 8px 8px 16px var(--neu-dark),
+            -8px -8px 16px var(--neu-light);
+        transition: all 0.2s ease;
+        margin-top: 20px;
+    }
+
+    .btn-neu-update:hover {
+        transform: translateY(-2px);
+        color: #059669;
+    }
+
+    .btn-neu-update:active {
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+        transform: scale(0.97);
+    }
+
+    .back-btn-circle {
+        width: 45px;
+        height: 45px;
+        background: var(--neu-bg);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 4px 4px 8px var(--neu-dark),
+            -4px -4px 8px var(--neu-light);
+        color: #718096;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .back-btn-circle:hover {
+        color: var(--neu-primary);
+        box-shadow: inset 2px 2px 5px var(--neu-dark),
+            inset -2px -2px 5px var(--neu-light);
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-7">
+
+            <!-- Floating Back Button -->
+            <div class="mb-4 d-inline-block">
+                <a href="{% url 'student_list' %}" class="back-btn-circle" title="Go Back">
+                    <i class="bi bi-chevron-left"></i>
+                </a>
+            </div>
+
+            <div class="card neu-card fade-in">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold" style="color: #2d3748; letter-spacing: -1px;">Update Record</h2>
+                    <p class="text-muted small">Modifying student intelligence data</p>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="row g-4">
+                        <!-- Student Name -->
+                        <div class="col-12">
+                            <label class="neu-label">Student Name</label>
+                            <div class="neu-input-group">
+                                <i class="bi bi-person-fill"></i>
+                                <input type="text" name="student_name" class="neu-input"
+                                    value="{{ student.student_name }}" required>
+                            </div>
+                        </div>
+
+                        <!-- Roll No & Course -->
+                        <div class="col-md-6">
+                            <label class="neu-label">Roll Number</label>
+                            <div class="neu-input-group">
+                                <i class="bi bi-hash"></i>
+                                <input type="text" name="roll_number" class="neu-input"
+                                    value="{{ student.roll_number }}" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="neu-label">Course</label>
+                            <div class="neu-input-group">
+                                <i class="bi bi-journal-text"></i>
+                                <input type="text" name="course" class="neu-input" value="{{ student.course }}"
+                                    required>
+                            </div>
+                        </div>
+
+                        <!-- Subject & Marks -->
+                        <div class="col-md-12">
+                            <label class="neu-label">Subject</label>
+                            <div class="neu-input-group">
+                                <i class="bi bi-book-half"></i>
+                                <input type="text" name="subject" class="neu-input" value="{{ student.subject }}"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="neu-label">Total Marks</label>
+                            <div class="neu-input-group">
+                                <i class="bi bi-award-fill"></i>
+                                <input type="number" name="marks" class="neu-input" value="{{ student.marks }}"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="neu-label">Attendance (%)</label>
+                            <div class="neu-input-group">
+                                <i class="bi bi-calendar2-check-fill"></i>
+                                <input type="number" name="attendance" class="neu-input"
+                                    value="{{ student.attendance }}" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-neu-update w-100">
+                        Commit Intelligence Changes
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

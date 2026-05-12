@@ -1,0 +1,195 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --neu-bg: #e0e5ec;
+        --neu-dark: #a3b1c6;
+        --neu-light: #ffffff;
+        --primary-color: #6d5dfc;
+        --primary-light: #8abdff;
+        --text-main: #44475a;
+    }
+
+    .profile-card {
+        background: var(--neu-bg);
+        border-radius: 50px;
+        box-shadow: 20px 20px 60px var(--neu-dark),
+            -20px -20px 60px var(--neu-light);
+        padding: 3rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: var(--neu-bg);
+        box-shadow: 9px 9px 16px var(--neu-dark),
+            -9px -9px 16px var(--neu-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        font-weight: 800;
+        color: var(--primary-color);
+        margin: 0 auto 1.5rem;
+    }
+
+    .profile-input {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 20px;
+        padding: 15px 25px;
+        color: var(--text-main);
+        transition: all 0.3s ease;
+        box-shadow: inset 6px 6px 12px var(--neu-dark),
+            inset -6px -6px 12px var(--neu-light);
+    }
+
+    .profile-input:focus {
+        outline: none;
+        box-shadow: inset 2px 2px 5px var(--neu-dark),
+            inset -2px -2px 5px var(--neu-light);
+        background: var(--neu-bg);
+        color: var(--primary-color);
+    }
+
+    .btn-neu-submit {
+        margin-top: 1rem;
+        background: var(--neu-bg);
+        color: var(--primary-color);
+        border: none;
+        border-radius: 20px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        box-shadow: 6px 6px 12px var(--neu-dark),
+            -6px -6px 12px var(--neu-light);
+        transition: all 0.2s ease-in-out;
+    }
+
+    .btn-neu-submit:hover {
+        color: var(--primary-color);
+        box-shadow: 2px 2px 5px var(--neu-dark),
+            -2px -2px 5px var(--neu-light);
+        transform: translateY(2px);
+    }
+
+    .btn-neu-submit:active {
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+        transform: translateY(4px);
+    }
+
+    .form-label {
+        margin-left: 10px;
+        color: #777;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .badge-neu {
+        background: var(--neu-bg);
+        color: var(--primary-color);
+        padding: 8px 16px;
+        border-radius: 10px;
+        box-shadow: 4px 4px 8px var(--neu-dark),
+            -4px -4px 8px var(--neu-light);
+        font-size: 0.75rem;
+    }
+
+    @media (max-width: 576px) {
+        .profile-card {
+            padding: 2rem 1.5rem;
+            border-radius: 35px;
+        }
+
+        .profile-avatar {
+            width: 95px;
+            height: 95px;
+            font-size: 38px;
+        }
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="profile-card">
+
+                <div class="text-center mb-5">
+                    <div class="profile-avatar">
+                        {{ user.first_name|default:user.username|first|upper }}
+                    </div>
+
+                    <h2 class="fw-bold mt-3 mb-1" style="color: var(--text-main);">
+                        {{ user.first_name|default:user.username }}
+                    </h2>
+
+                    <p class="mb-3" style="color: var(--primary-color); opacity: 0.8;">
+                        @{{ user.username }}
+                    </p>
+
+                    <span class="badge-neu">
+                        {{ profile.user_type|title }} Account
+                    </span>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Full Name</label>
+                        <input
+                            type="text"
+                            name="full_name"
+                            class="form-control profile-input"
+                            value="{{ user.first_name }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Email Address</label>
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control profile-input"
+                            value="{{ user.email }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="form-label fw-bold">Data Access Type</label>
+
+                        <select name="user_type" class="form-select profile-input">
+                            <option value="student" {% if profile.user_type == 'student' %}selected{% endif %}>
+                                Student Data
+                            </option>
+
+                            <option value="business" {% if profile.user_type == 'business' %}selected{% endif %}>
+                                Business Data
+                            </option>
+
+                            <option value="hospital" {% if profile.user_type == 'hospital' %}selected{% endif %}>
+                                Hospital / Medical
+                            </option>
+
+                            <option value="general" {% if profile.user_type == 'general' %}selected{% endif %}>
+                                General Data
+                            </option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-neu-submit w-100 py-3">
+                        UPDATE CHANGES
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

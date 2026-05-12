@@ -1,0 +1,185 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --neu-bg: #e0e5ec;
+        --neu-light: #ffffff;
+        --neu-dark: #a3b1c6;
+        --neu-primary: #4f46e5;
+    }
+
+    body {
+        background-color: var(--neu-bg) !important;
+    }
+
+    /* Soft Neumorphic Card */
+    .neu-card {
+        background: var(--neu-bg);
+        border-radius: 40px;
+        border: none;
+        box-shadow: 20px 20px 60px var(--neu-dark),
+            -20px -20px 60px var(--neu-light);
+        padding: 50px;
+        margin-top: 2rem;
+    }
+
+    /* Labels */
+    .neu-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #718096;
+        margin-left: 12px;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+    }
+
+    /* Inset Input & Textarea Styling */
+    .neu-input-group {
+        background: var(--neu-bg);
+        border-radius: 15px;
+        box-shadow: inset 6px 6px 12px var(--neu-dark),
+            inset -6px -6px 12px var(--neu-light);
+        display: flex;
+        align-items: center;
+        padding: 8px 18px;
+        margin-bottom: 25px;
+        transition: 0.3s;
+    }
+
+    .neu-input-group i {
+        color: var(--neu-primary);
+        margin-right: 15px;
+        font-size: 1.1rem;
+    }
+
+    .neu-field {
+        background: transparent;
+        border: none;
+        width: 100%;
+        padding: 10px;
+        color: #4a5568;
+        font-weight: 500;
+    }
+
+    .neu-field:focus {
+        outline: none;
+    }
+
+    .neu-field::placeholder {
+        color: #a0aec0;
+    }
+
+    /* Neumorphic Button */
+    .btn-neu-action {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 18px;
+        padding: 16px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--neu-primary);
+        box-shadow: 6px 6px 12px var(--neu-dark),
+            -6px -6px 12px var(--neu-light);
+        transition: all 0.2s ease;
+        margin-top: 15px;
+    }
+
+    .btn-neu-action:active {
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+        transform: scale(0.98);
+    }
+
+    .back-btn {
+        color: #718096;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        color: var(--neu-primary);
+    }
+</style>
+
+<div class="row justify-content-center align-items-center" style="min-height: 85vh;">
+    <div class="col-md-9 col-lg-7">
+
+        <div class="mb-4 fade-in">
+            <a href="javascript:history.back()" class="back-btn">
+                <i class="bi bi-chevron-left"></i> Back to Explorer
+            </a>
+        </div>
+
+        <div class="card neu-card fade-in">
+            <div class="text-center mb-5">
+                <h3 class="fw-bold mb-1" style="color: #4a5568;">General Record Entry</h3>
+                <p class="text-muted small">Index miscellaneous data into the global SDMS node</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="row">
+                    <!-- Title -->
+                    <div class="col-12">
+                        <label class="neu-label">Record Title</label>
+                        <div class="neu-input-group">
+                            <i class="bi bi-bookmark-fill"></i>
+                            <input type="text" name="title" class="neu-field" placeholder="Brief identifier..."
+                                required>
+                        </div>
+                    </div>
+
+                    <!-- Category & Value -->
+                    <div class="col-md-6">
+                        <label class="neu-label">Classification</label>
+                        <div class="neu-input-group">
+                            <i class="bi bi-tags-fill"></i>
+                            <input type="text" name="category" class="neu-field" placeholder="e.g., Asset, Note"
+                                required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="neu-label">Quantitative Value</label>
+                        <div class="neu-input-group">
+                            <i class="bi bi-calculator-fill"></i>
+                            <input type="number" step="0.01" name="value" class="neu-field" placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="col-12">
+                        <label class="neu-label">Detailed Description</label>
+                        <div class="neu-input-group align-items-start">
+                            <i class="bi bi-card-text mt-2"></i>
+                            <textarea name="description" class="neu-field" rows="4"
+                                placeholder="Optional context or metadata..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Date -->
+                    <div class="col-12">
+                        <label class="neu-label">Event Timestamp</label>
+                        <div class="neu-input-group">
+                            <i class="bi bi-calendar-event-fill"></i>
+                            <input type="date" name="record_date" class="neu-field" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-neu-action w-100">
+                    <i class="bi bi-save2-fill me-2"></i> Commit Record
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

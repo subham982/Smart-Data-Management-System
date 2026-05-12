@@ -1,0 +1,278 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --neu-bg: #e0e5ec;
+        --neu-light: #ffffff;
+        --neu-dark: #a3b1c6;
+        --neu-primary: #4f46e5;
+        --neu-success: #10b981;
+    }
+
+    body {
+        background-color: var(--neu-bg) !important;
+    }
+
+    .neu-heading {
+        color: #4a5568;
+        font-weight: 800;
+        letter-spacing: -1px;
+        text-shadow: 1px 1px 0px var(--neu-light);
+    }
+
+    /* Neumorphic Containers (Cards) */
+    .neu-stat-card,
+    .neu-chart-card,
+    .neu-insight-card {
+        background: var(--neu-bg);
+        border-radius: 30px;
+        padding: 1.8rem;
+        border: none;
+        box-shadow: 12px 12px 24px var(--neu-dark),
+            -12px -12px 24px var(--neu-light);
+        transition: transform 0.3s ease;
+    }
+
+    .neu-stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stat-icon-circle {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.2rem;
+        background: var(--neu-bg);
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #718096;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+    }
+
+    .stat-value {
+        font-size: 2.2rem;
+        font-weight: 900;
+        margin: 0;
+        line-height: 1.1;
+    }
+
+    /* Neumorphic Button */
+    .btn-neu-general {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 15px;
+        padding: 14px 30px;
+        font-weight: 700;
+        color: var(--neu-primary);
+        box-shadow: 6px 6px 12px var(--neu-dark),
+            -6px -6px 12px var(--neu-light);
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn-neu-general:active {
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+        transform: scale(0.98);
+    }
+
+    /* Neumorphic Alert Style for Insights */
+    .neu-insight-item {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 15px;
+        padding: 12px 20px;
+        margin-bottom: 15px;
+        color: #4a5568;
+        font-weight: 500;
+        box-shadow: inset 3px 3px 6px var(--neu-dark),
+                    inset -3px -3px 6px var(--neu-light);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .text-records {
+        color: var(--neu-primary);
+    }
+
+    .text-value {
+        color: var(--neu-success);
+    }
+
+    /* Chart Canvas Container */
+    .canvas-container {
+        padding: 10px;
+        background: var(--neu-bg);
+        border-radius: 20px;
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+    }
+</style>
+
+<div class="fade-in px-3">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-end mb-5">
+        <div>
+            <h2 class="neu-heading mb-1">General Data Explorer</h2>
+            <p class="text-muted small mb-0">
+                Welcome back, <strong>{{ user.first_name|default:user.username }}</strong>. Analyzing indexed datasets.
+            </p>
+        </div>
+        <a href="{% url 'general_list' %}" class="btn-neu-general">
+            <i class="bi bi-stack"></i> Manage Records
+        </a>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="neu-stat-card">
+                <div class="stat-icon-circle">
+                    <i class="bi bi-files text-records fs-4"></i>
+                </div>
+                <span class="stat-label">Total Records</span>
+                <h2 class="stat-value text-records mt-2">{{ total_records }}</h2>
+                <p class="small text-muted mt-2 mb-0">Indexed Nodes</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="neu-stat-card">
+                <div class="stat-icon-circle">
+                    <i class="bi bi-currency-rupee text-value fs-4"></i>
+                </div>
+                <span class="stat-label">Cumulative Value</span>
+                <h2 class="stat-value text-value mt-2">₹{{ total_value }}</h2>
+                <p class="small text-muted mt-2 mb-0">Calculated Assets</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="neu-stat-card"
+                style="box-shadow: inset 6px 6px 12px var(--neu-dark), inset -6px -6px 12px var(--neu-light);">
+                <div class="text-center p-2">
+                    <i class="bi bi-cpu-fill text-secondary opacity-50 fs-1 mb-2"></i>
+                    <h6 class="fw-bold text-muted mb-1">System Status</h6>
+                    <p class="small text-muted opacity-75 mb-0">Analytics Engine is Active & Synchronized.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Insights Section (Added here) -->
+    <div class="neu-insight-card mb-5">
+        <h5 class="fw-bold mb-4 text-muted small" style="letter-spacing: 1px;">🤖 AI GENERAL INSIGHTS</h5>
+        
+        {% if general_insights %}
+            {% for insight in general_insights %}
+                <div class="neu-insight-item">
+                    <i class="bi bi-info-circle-fill text-primary"></i>
+                    {{ insight }}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted italic">No insights available yet. Add more data to trigger the analysis engine.</p>
+        {% endif %}
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="neu-chart-card">
+                <h5 class="fw-bold mb-4 text-muted small" style="letter-spacing: 1px;">CATEGORY DISTRIBUTION</h5>
+                <div class="canvas-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="neu-chart-card">
+                <h5 class="fw-bold mb-4 text-muted small" style="letter-spacing: 1px;">VALUE ANALYSIS</h5>
+                <div class="canvas-container">
+                    <canvas id="valueChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Utility Footer -->
+    <div class="mt-5 pb-4 text-center">
+        <small class="text-muted opacity-50" style="letter-spacing: 2px; text-transform: uppercase;">
+            Smart Data Management System &bull; Secure Node 01
+        </small>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const categoryLabels = {{ category_labels| safe }};
+    const categoryData = {{ category_data| safe }};
+    const valueLabels = {{ value_labels| safe }};
+    const valueData = {{ value_data| safe }};
+
+    const chartColors = [
+        '#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'
+    ];
+
+    new Chart(document.getElementById('categoryChart'), {
+        type: 'pie',
+        data: {
+            labels: categoryLabels,
+            datasets: [{
+                data: categoryData,
+                backgroundColor: chartColors,
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('valueChart'), {
+        type: 'bar',
+        data: {
+            labels: valueLabels,
+            datasets: [{
+                label: 'Asset Value',
+                data: valueData,
+                backgroundColor: '#4f46e5',
+                borderRadius: 10,
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { display: false }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

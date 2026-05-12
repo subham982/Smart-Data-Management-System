@@ -1,0 +1,236 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --neu-bg: #e0e5ec;
+        --neu-light: #ffffff;
+        --neu-dark: #a3b1c6;
+        --neu-primary: #4f46e5;
+    }
+
+    body {
+        background-color: var(--neu-bg) !important;
+    }
+
+    .neu-heading {
+        color: #4a5568;
+        font-weight: 800;
+        letter-spacing: -1px;
+        text-shadow: 1px 1px 0px var(--neu-light);
+    }
+
+    /* Neumorphic Search Bar */
+    .neu-search-input {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 15px;
+        box-shadow: inset 6px 6px 12px var(--neu-dark),
+            inset -6px -6px 12px var(--neu-light);
+        padding: 12px 25px;
+        color: #4a5568;
+    }
+
+    .neu-search-input:focus {
+        outline: none;
+        box-shadow: inset 3px 3px 6px var(--neu-dark),
+            inset -3px -3px 6px var(--neu-light);
+    }
+
+    /* Buttons */
+    .btn-neu {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 12px;
+        padding: 10px 20px;
+        font-weight: 700;
+        color: #4a5568;
+        box-shadow: 6px 6px 12px var(--neu-dark),
+            -6px -6px 12px var(--neu-light);
+        transition: all 0.2s ease;
+        text-decoration: none;
+    }
+
+    .btn-neu:active {
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+        transform: scale(0.98);
+    }
+
+    .btn-neu-primary {
+        color: var(--neu-primary);
+    }
+
+    /* Table Styling */
+    .neu-card-table {
+        background: var(--neu-bg);
+        border-radius: 30px;
+        padding: 2rem;
+        box-shadow: 20px 20px 60px var(--neu-dark),
+            -20px -20px 60px var(--neu-light);
+        margin-top: 2rem;
+    }
+
+    .table {
+        border-collapse: separate;
+        border-spacing: 0 15px;
+        color: #4a5568;
+    }
+
+    .table thead th {
+        border: none;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        color: #718096;
+        padding: 10px 20px;
+    }
+
+    .table tbody tr {
+        background: var(--neu-bg);
+        box-shadow: 6px 6px 12px var(--neu-dark),
+            -6px -6px 12px var(--neu-light);
+        border-radius: 15px;
+        transition: transform 0.2s ease;
+    }
+
+    .table tbody tr td {
+        border: none;
+        padding: 20px;
+        vertical-align: middle;
+    }
+
+    .table tbody tr td:first-child {
+        border-radius: 15px 0 0 15px;
+    }
+
+    .table tbody tr td:last-child {
+        border-radius: 0 15px 15px 0;
+    }
+
+    /* Status Badges */
+    .neu-status {
+        padding: 5px 15px;
+        border-radius: 10px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        box-shadow: inset 2px 2px 5px var(--neu-dark),
+            inset -2px -2px 5px var(--neu-light);
+    }
+
+    .status-completed {
+        color: #10b981;
+    }
+
+    .status-cancelled {
+        color: #ef4444;
+    }
+
+    .status-pending {
+        color: #f59e0b;
+    }
+
+    /* Action Circle Buttons */
+    .btn-circle {
+        width: 35px;
+        height: 35px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        box-shadow: 3px 3px 6px var(--neu-dark),
+            -3px -3px 6px var(--neu-light);
+        transition: 0.2s;
+        text-decoration: none;
+    }
+
+    .btn-circle:active {
+        box-shadow: inset 2px 2px 4px var(--neu-dark),
+            inset -2px -2px 4px var(--neu-light);
+    }
+</style>
+
+<div class="fade-in">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="neu-heading mb-1">Hospital Records</h2>
+            <p class="text-muted small">Index of patient clinical history and appointments.</p>
+        </div>
+        <a href="{% url 'add_hospital' %}" class="btn-neu btn-neu-primary">
+            <i class="bi bi-person-plus-fill me-2"></i> Add Patient
+        </a>
+    </div>
+
+    <!-- Search Section -->
+    <form method="GET" class="mb-5">
+        <div class="row g-3">
+            <div class="col-md-10">
+                <input type="text" name="q" class="form-control neu-search-input"
+                    placeholder="Search patient, disease, doctor, or status..." value="{{ query|default:'' }}">
+            </div>
+            <div class="col-md-2">
+                <button class="btn-neu w-100">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Table Section -->
+    <div class="neu-card-table">
+        {% if records %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Demographics</th>
+                        <th>Disease</th>
+                        <th>Doctor</th>
+                        <th>Appointment</th>
+                        <th>Status</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in records %}
+                    <tr>
+                        <td class="fw-bold">{{ r.patient_name }}</td>
+                        <td>
+                            <small class="text-muted">{{ r.age }}Y / {{ r.gender }}</small>
+                        </td>
+                        <td><span class="fw-bold" style="color: #6366f1;">{{ r.disease }}</span></td>
+                        <td>{{ r.doctor_name }}</td>
+                        <td class="small">{{ r.appointment_date }}</td>
+                        <td>
+                            {% if r.status == 'Completed' %}
+                            <span class="neu-status status-completed">COMPLETED</span>
+                            {% elif r.status == 'Cancelled' %}
+                            <span class="neu-status status-cancelled">CANCELLED</span>
+                            {% else %}
+                            <span class="neu-status status-pending">PENDING</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            <a href="{% url 'edit_hospital' r.id %}" class="btn-circle me-2" title="Edit">
+                                <i class="bi bi-pencil-square text-warning"></i>
+                            </a>
+                            <a href="{% url 'delete_hospital' r.id %}" class="btn-circle" title="Delete">
+                                <i class="bi bi-trash3-fill text-danger"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-clipboard-x fs-1 text-muted opacity-25"></i>
+            <p class="text-muted mt-3">No patient records found in the database.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

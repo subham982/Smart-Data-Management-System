@@ -1,0 +1,289 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --neu-bg: #e0e5ec;
+        --neu-light: #ffffff;
+        --neu-dark: #a3b1c6;
+        --neu-primary: #4f46e5;
+        --neu-danger: #ef4444;
+        --neu-success: #10b981;
+    }
+
+    body {
+        background-color: var(--neu-bg) !important;
+    }
+
+    .neu-heading {
+        color: #4a5568;
+        text-shadow: 1px 1px 0px var(--neu-light);
+    }
+
+    /* --- Search Input --- */
+    .neu-search-input {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 15px;
+        box-shadow: inset 6px 6px 12px var(--neu-dark),
+            inset -6px -6px 12px var(--neu-light);
+        padding: 12px 25px;
+        color: #4a5568;
+        outline: none;
+    }
+
+    /* --- Neumorphic Buttons --- */
+    .btn-neu {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 12px;
+        padding: 10px 20px;
+        font-weight: 600;
+        color: #4a5568;
+        box-shadow: 6px 6px 12px var(--neu-dark),
+            -6px -6px 12px var(--neu-light);
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-neu:active {
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+        transform: scale(0.98);
+    }
+
+    .btn-neu-danger {
+        color: var(--neu-danger);
+    }
+
+    .btn-neu-primary {
+        color: var(--neu-primary);
+    }
+
+    .btn-neu-success {
+        color: var(--neu-success);
+    }
+
+    /* --- Table Styling --- */
+    .neu-table-card {
+        background: var(--neu-bg);
+        border-radius: 30px;
+        box-shadow: 15px 15px 30px var(--neu-dark),
+            -15px -15px 30px var(--neu-light);
+        padding: 2rem;
+        margin-top: 2rem;
+    }
+
+    .table tbody tr {
+        background: var(--neu-bg);
+        box-shadow: 4px 4px 10px var(--neu-dark),
+            -4px -4px 10px var(--neu-light);
+        border-radius: 15px;
+        transition: transform 0.2s ease;
+    }
+
+    .neu-badge {
+        padding: 5px 12px;
+        border-radius: 8px;
+        box-shadow: inset 2px 2px 5px var(--neu-dark),
+            inset -2px -2px 5px var(--neu-light);
+        font-weight: 700;
+        display: inline-block;
+    }
+
+    /* --- Custom Neumorphic Modal --- */
+    .neo-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(224, 229, 236, 0.8);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+    }
+
+    .neo-modal {
+        background: var(--neu-bg);
+        padding: 2.5rem;
+        border-radius: 35px;
+        box-shadow: 20px 20px 60px var(--neu-dark),
+            -20px -20px 60px var(--neu-light);
+        text-align: center;
+        max-width: 420px;
+        width: 90%;
+    }
+
+    .neo-modal-icon {
+        width: 80px;
+        height: 80px;
+        background: var(--neu-bg);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        box-shadow: 6px 6px 12px var(--neu-dark), -6px -6px 12px var(--neu-light);
+        color: var(--neu-danger);
+        font-size: 2.5rem;
+    }
+</style>
+
+<div class="row align-items-end mb-4 pt-4">
+    <div class="col-lg-6">
+        <h2 class="neu-heading fw-bold">Student Records</h2>
+        <p class="text-muted">Centralized intelligence for student performance.</p>
+
+        <form method="GET">
+            <div class="d-flex gap-2">
+                <input type="text" name="q" class="neu-search-input w-100"
+                    placeholder="Search by name, roll, or course..." value="{{ query|default:'' }}">
+                <button class="btn btn-neu" type="submit"><i class="bi bi-search"></i></button>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-lg-6 text-lg-end mt-4 mt-lg-0">
+        <div class="d-flex gap-3 justify-content-lg-end flex-wrap">
+            <!-- Action Buttons -->
+            <a href="{% url 'add_student' %}" class="btn btn-neu btn-neu-primary">
+                <i class="bi bi-plus-lg me-2"></i> Add
+            </a>
+            <button class="btn btn-neu btn-neu-success" data-bs-toggle="modal" data-bs-target="#importModal">
+                <i class="bi bi-cloud-upload me-2"></i> Import
+            </button>
+
+            <!-- Export Group -->
+            <div class="d-flex gap-2">
+                <a href="{% url 'export_students_csv' %}" class="btn btn-neu" title="Export to CSV">
+                    <i class="bi bi-download me-2"></i> CSV
+                </a>
+                <a href="{% url 'export_students_excel' %}" class="btn btn-neu" title="Export to Excel">
+                    <i class="bi bi-file-earmark-excel me-2"></i> Excel
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="neu-table-card fade-in">
+    {% if students %}
+    <div class="table-responsive">
+        <table class="table" style="border-collapse: separate; border-spacing: 0 15px;">
+            <thead>
+                <tr class="text-muted small">
+                    <th class="border-0 px-4">Name</th>
+                    <th class="border-0">Roll No</th>
+                    <th class="border-0">Course</th>
+                    <th class="border-0">Subject</th>
+                    <th class="border-0 text-center">Marks</th>
+                    <th class="border-0 text-center">Attendance</th>
+                    <th class="border-0 text-end px-4">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td class="px-4 fw-bold border-0">{{ student.student_name }}</td>
+                    <td class="border-0"><span class="text-secondary">#</span>{{ student.roll_number }}</td>
+                    <td class="border-0">{{ student.course }}</td>
+                    <td class="border-0">{{ student.subject }}</td>
+                    <td class="border-0 text-center">
+                        <span class="neu-badge text-primary">{{ student.marks }}</span>
+                    </td>
+                    <td class="border-0 text-center">
+                        <span class="neu-badge text-success">{{ student.attendance }}%</span>
+                    </td>
+                    <td class="text-end px-4 border-0">
+                        <a href="{% url 'edit_student' student.id %}" class="btn btn-neu btn-sm me-2">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <button type="button" class="btn btn-neu btn-sm btn-neu-danger"
+                            onclick="openDeleteModal('{% url 'delete_student' student.id %}', '{{ student.student_name }}')">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-folder-x fs-1 text-muted opacity-50"></i>
+        <p class="mt-3 text-muted">No student records indexed in the system.</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="deleteModal" class="neo-modal-overlay">
+    <div class="neo-modal">
+        <div class="neo-modal-icon">
+            <i class="bi bi-exclamation-triangle"></i>
+        </div>
+        <h3 class="neu-heading fw-bold mb-2">Are you sure?</h3>
+        <p class="text-muted mb-4">You are about to delete <strong id="deleteStudentName" class="text-dark"></strong>.
+            This process cannot be undone.</p>
+
+        <div class="d-flex justify-content-center gap-3">
+            <button type="button" class="btn btn-neu px-4" onclick="closeDeleteModal()">Cancel</button>
+            <a id="confirmDeleteBtn" href="#" class="btn btn-neu btn-neu-danger px-4">Delete Now</a>
+        </div>
+    </div>
+</div>
+
+<!-- Import Modal -->
+<div class="modal fade" id="importModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0" style="border-radius: 25px; background: var(--neu-bg);">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title neu-heading fw-bold">Import Data</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{% url 'import_students' %}" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <p class="text-muted small">Upload a CSV or Excel file containing student records.</p>
+                    <input type="file" name="student_file" class="form-control neu-search-input" accept=".csv,.xlsx"
+                        required>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-neu btn-sm" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-neu btn-neu-success btn-sm">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const modal = document.getElementById('deleteModal');
+    const deleteBtn = document.getElementById('confirmDeleteBtn');
+    const nameSpan = document.getElementById('deleteStudentName');
+
+    function openDeleteModal(url, name) {
+        nameSpan.innerText = name;
+        deleteBtn.href = url;
+        modal.style.display = 'flex';
+    }
+
+    function closeDeleteModal() {
+        modal.style.display = 'none';
+    }
+
+    window.onclick = function (event) {
+        if (event.target == modal) {
+            closeDeleteModal();
+        }
+    }
+</script>
+{% endblock %}

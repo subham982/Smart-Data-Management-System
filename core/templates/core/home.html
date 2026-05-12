@@ -1,0 +1,127 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --bg-white: #ffffff;
+        --text-dark: #111111;
+        --accent-indigo: #4f46e5;
+    }
+
+    body {
+        background-color: var(--bg-white) !important;
+        color: var(--text-dark);
+        /* Subtle grid background for a "Data" feel */
+        background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+        background-size: 40px 40px;
+    }
+
+    .hero-container {
+        height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 5vh;
+    }
+
+    /* Massive, confident typography */
+    .hero-display {
+        font-size: clamp(3rem, 10vw, 7rem);
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: -4px;
+        margin-bottom: 2rem;
+    }
+
+    .hero-display span {
+        color: #e5e7eb;
+        /* Hollow or dimmed effect */
+        -webkit-text-stroke: 1px var(--text-dark);
+        -webkit-text-fill-color: transparent;
+    }
+
+    .description-text {
+        font-size: 1.25rem;
+        max-width: 500px;
+        line-height: 1.6;
+        color: #4b5563;
+        margin-bottom: 3rem;
+        border-left: 4px solid var(--accent-indigo);
+        padding-left: 20px;
+    }
+
+    /* Clean, non-neumorphic buttons */
+    .btn-bold {
+        background: var(--text-dark);
+        color: white;
+        padding: 20px 50px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        border-radius: 0px;
+        /* Sharp corners for sophistication */
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-bold:hover {
+        background: var(--accent-indigo);
+        color: white;
+        transform: translateX(10px);
+    }
+
+    /* Floating Categories - Simple and clean */
+    .category-list {
+        margin-top: 4rem;
+        display: flex;
+        gap: 30px;
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+    }
+
+    .category-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .dot {
+        height: 8px;
+        width: 8px;
+        background-color: var(--accent-indigo);
+        border-radius: 50%;
+    }
+</style>
+
+<div class="container hero-container fade-in">
+    <h1 class="hero-display">
+        SMART <br>
+        DATA <span>CORE</span>
+    </h1>
+
+    <p class="description-text">
+        The definitive management system for high-integrity data.
+        Engineered for students, medical professionals, and modern enterprise.
+    </p>
+
+    <div>
+        <a href="{% url 'signup' %}" class="btn-bold">
+            Get Started <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+    </div>
+
+    <div class="category-list">
+        <div class="category-item"><span class="dot"></span> Academic</div>
+        <div class="category-item"><span class="dot"></span> Business</div>
+        <div class="category-item"><span class="dot"></span> Medical</div>
+    </div>
+</div>
+
+<div class="fixed-bottom p-4 text-end d-none d-md-block">
+    <span class="text-muted small fw-bold">SDMS &copy; 2026 // SECURE DATA ARCHITECTURE</span>
+</div>
+{% endblock %}

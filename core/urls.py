@@ -1,0 +1,33 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('signup/', views.signup_view, name='signup'),
+    path('login/', views.login_view, name='login'),
+    path('logout/', views.logout_view, name='logout'),
+    path('dashboard/', views.dashboard, name='dashboard'),
+    path('students/', views.student_list, name='student_list'),
+    path('students/add/', views.add_student, name='add_student'),
+    path('students/edit/<int:student_id>/', views.edit_student, name='edit_student'),
+    path('students/delete/<int:student_id>/', views.delete_student, name='delete_student'),
+    path('business/', views.business_list, name='business_list'),
+    path('business/add/', views.add_business, name='add_business'),
+    path('business/edit/<int:id>/', views.edit_business, name='edit_business'),
+    path('business/delete/<int:id>/', views.delete_business, name='delete_business'),
+    path('verify-otp/', views.verify_otp, name='verify_otp'),
+    path('students/import/', views.import_students, name='import_students'),
+    path('hospital/', views.hospital_list, name='hospital_list'),
+    path('hospital/add/', views.add_hospital, name='add_hospital'),
+    path('hospital/edit/<int:id>/', views.edit_hospital, name='edit_hospital'),
+    path('hospital/delete/<int:id>/', views.delete_hospital, name='delete_hospital'),
+    path('general/', views.general_list, name='general_list'),
+    path('general/add/', views.add_general, name='add_general'),
+    path('general/edit/<int:id>/', views.edit_general, name='edit_general'),
+    path('general/delete/<int:id>/', views.delete_general, name='delete_general'),
+    path('students/import/', views.import_students, name='import_students'),
+    path('students/export/csv/', views.export_students_csv, name='export_students_csv'),
+    path('profile/', views.profile_view, name='profile'),
+    path('activity/', views.activity_log, name='activity_log'),
+    path('students/export/excel/', views.export_students_excel, name='export_students_excel'),
+]

@@ -1,0 +1,176 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #dfe7f1;
+    }
+
+    .otp-wrapper {
+        min-height: 85vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .otp-card {
+        width: 100%;
+        max-width: 520px;
+        padding: 50px 40px;
+        border-radius: 35px;
+        background: #dfe7f1;
+        box-shadow:
+            15px 15px 35px #bec8d2,
+            -15px -15px 35px #ffffff;
+        text-align: center;
+    }
+
+    .otp-icon {
+        width: 110px;
+        height: 110px;
+        margin: 0 auto 25px;
+        border-radius: 50%;
+        background: #dfe7f1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 45px;
+
+        box-shadow:
+            10px 10px 25px #bec8d2,
+            -10px -10px 25px #ffffff;
+    }
+
+    .otp-title {
+        font-size: 2.4rem;
+        font-weight: 800;
+        color: #1f2937;
+        margin-bottom: 12px;
+    }
+
+    .otp-text {
+        color: #6b7280;
+        font-size: 1rem;
+        margin-bottom: 35px;
+    }
+
+    .otp-input {
+        height: 75px;
+        border: none;
+        outline: none;
+        border-radius: 22px;
+        background: #dfe7f1;
+        text-align: center;
+        font-size: 2rem;
+        letter-spacing: 12px;
+        color: #111827;
+
+        box-shadow:
+            inset 8px 8px 16px #c8d0da,
+            inset -8px -8px 16px #f6feff;
+    }
+
+    .otp-input:focus {
+        background: #dfe7f1;
+        color: #111827;
+        box-shadow:
+            inset 10px 10px 20px #c8d0da,
+            inset -10px -10px 20px #f6feff;
+    }
+
+    .verify-btn {
+        width: 100%;
+        margin-top: 30px;
+        height: 65px;
+        border: none;
+        border-radius: 22px;
+        background: #dfe7f1;
+        color: #0d6efd;
+        font-size: 1.1rem;
+        font-weight: 700;
+
+        box-shadow:
+            10px 10px 20px #bec8d2,
+            -10px -10px 20px #ffffff;
+
+        transition: 0.3s ease;
+    }
+
+    .verify-btn:hover {
+        transform: translateY(-2px);
+        color: #0b5ed7;
+    }
+
+    .verify-btn:active {
+        box-shadow:
+            inset 6px 6px 12px #bec8d2,
+            inset -6px -6px 12px #ffffff;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 28px;
+        text-decoration: none;
+        font-weight: 600;
+        color: #0d6efd;
+    }
+
+    .back-link:hover {
+        color: #084298;
+    }
+
+    @media(max-width: 576px) {
+
+        .otp-card {
+            padding: 35px 22px;
+        }
+
+        .otp-title {
+            font-size: 2rem;
+        }
+
+        .otp-input {
+            font-size: 1.5rem;
+            letter-spacing: 8px;
+            height: 65px;
+        }
+    }
+</style>
+
+<div class="otp-wrapper">
+
+    <div class="otp-card">
+
+        <div class="otp-icon">
+            🔐
+        </div>
+
+        <h2 class="otp-title">
+            OTP Verification
+        </h2>
+
+        <p class="otp-text">
+            We have sent a secure 6-digit OTP to your registered email address.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="otp" maxlength="6" class="form-control otp-input" placeholder="••••••" required>
+
+            <button type="submit" class="verify-btn">
+                Verify OTP
+            </button>
+        </form>
+
+        <a href="{% url 'signup' %}" class="back-link">
+            ← Back to Signup
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

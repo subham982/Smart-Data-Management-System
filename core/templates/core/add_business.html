@@ -1,0 +1,157 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --neu-bg: #e0e5ec;
+        --neu-light: #ffffff;
+        --neu-dark: #a3b1c6;
+        --neu-primary: #4f46e5;
+        --neu-success: #10b981;
+    }
+
+    body {
+        background-color: var(--neu-bg) !important;
+    }
+
+    /* Soft Neumorphic Card */
+    .neu-card {
+        background: var(--neu-bg);
+        border-radius: 35px;
+        border: none;
+        box-shadow: 20px 20px 60px var(--neu-dark),
+            -20px -20px 60px var(--neu-light);
+        padding: 40px;
+        margin-top: 2rem;
+    }
+
+    .neu-heading {
+        color: #4a5568;
+        font-weight: 800;
+        letter-spacing: -1px;
+        text-shadow: 1px 1px 0px var(--neu-light);
+    }
+
+    /* Label Styling */
+    .neu-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #718096;
+        margin-left: 10px;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* Inset/Sunken Inputs */
+    .neu-input {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 12px;
+        box-shadow: inset 6px 6px 12px var(--neu-dark),
+            inset -6px -6px 12px var(--neu-light);
+        padding: 12px 20px;
+        color: #4a5568;
+        transition: all 0.3s ease;
+    }
+
+    .neu-input:focus {
+        outline: none;
+        box-shadow: inset 3px 3px 6px var(--neu-dark),
+            inset -3px -3px 6px var(--neu-light);
+        background: var(--neu-bg);
+    }
+
+    /* Save Button */
+    .btn-neu-save {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 15px;
+        padding: 14px;
+        font-weight: 700;
+        color: var(--neu-success);
+        box-shadow: 6px 6px 12px var(--neu-dark),
+            -6px -6px 12px var(--neu-light);
+        transition: all 0.2s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-neu-save:hover {
+        color: var(--neu-success);
+        transform: translateY(-2px);
+    }
+
+    .btn-neu-save:active {
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+        transform: scale(0.98);
+    }
+
+    .back-link {
+        color: #718096;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 1rem;
+        transition: 0.3s;
+    }
+
+    .back-link:hover {
+        color: var(--neu-primary);
+    }
+</style>
+
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-8 col-lg-6">
+
+        <a href="{% url 'business_list' %}" class="back-link">
+            <i class="bi bi-arrow-left"></i> Back to Business Records
+        </a>
+
+        <div class="card neu-card fade-in">
+            <div class="text-center mb-4">
+                <h3 class="neu-heading">Add Business Record</h3>
+                <p class="text-muted small">Log a new product transaction into the system.</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="neu-label">Product Name</label>
+                    <input name="product_name" class="form-control neu-input" placeholder="e.g. Server Rack" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="neu-label">Customer Name</label>
+                    <input name="customer_name" class="form-control neu-input" placeholder="e.g. Acme Corp" required>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="neu-label">Quantity</label>
+                        <input name="quantity" type="number" class="form-control neu-input" placeholder="0" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="neu-label">Price (Per Unit)</label>
+                        <input name="price" type="number" step="0.01" class="form-control neu-input" placeholder="0.00"
+                            required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="neu-label">Transaction Date</label>
+                    <input name="date" type="date" class="form-control neu-input" required>
+                </div>
+
+                <button class="btn btn-neu-save w-100">
+                    <i class="bi bi-cloud-check-fill me-2"></i> Save Transaction
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

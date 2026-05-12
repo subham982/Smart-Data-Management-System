@@ -1,0 +1,319 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --neu-bg: #e0e5ec;
+        --neu-light: #ffffff;
+        --neu-dark: #a3b1c6;
+        --neu-primary: #4f46e5;
+        --neu-success: #10b981;
+        --neu-warning: #f59e0b;
+        --neu-info: #3b82f6;
+    }
+
+    body {
+        background-color: var(--neu-bg) !important;
+    }
+
+    .neu-heading {
+        color: #4a5568;
+        font-weight: 800;
+        letter-spacing: -1px;
+        text-shadow: 1px 1px 0px var(--neu-light);
+    }
+
+    /* Neumorphic Cards */
+    .neu-stat-card {
+        background: var(--neu-bg);
+        border-radius: 30px;
+        padding: 1.5rem;
+        border: none;
+        box-shadow: 12px 12px 24px var(--neu-dark),
+            -12px -12px 24px var(--neu-light);
+        transition: transform 0.3s ease;
+        height: 100%;
+    }
+
+    .neu-stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* AI Insights Card - Styled to match Neumorphic UI */
+    .neu-insights-card {
+        background: var(--neu-bg);
+        border-radius: 30px;
+        padding: 2rem;
+        border: none;
+        box-shadow: 12px 12px 24px var(--neu-dark),
+            -12px -12px 24px var(--neu-light);
+        margin-bottom: 2rem;
+    }
+
+    .neu-alert {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 15px;
+        padding: 15px;
+        margin-bottom: 15px;
+        color: #4a5568;
+        font-weight: 500;
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+        display: flex;
+        align-items: center;
+    }
+
+    .neu-alert i {
+        color: var(--neu-info);
+        margin-right: 12px;
+        font-size: 1.2rem;
+    }
+
+    /* Inset Card for Charts */
+    .neu-chart-container {
+        background: var(--neu-bg);
+        border-radius: 30px;
+        padding: 2rem;
+        box-shadow: inset 8px 8px 16px var(--neu-dark),
+            inset -8px -8px 16px var(--neu-light);
+        margin-top: 2rem;
+    }
+
+    .stat-icon-circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.2rem;
+        background: var(--neu-bg);
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #718096;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .stat-value {
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    /* Action Button */
+    .btn-neu-business {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 15px;
+        padding: 12px 30px;
+        font-weight: 700;
+        color: var(--neu-primary);
+        box-shadow: 6px 6px 12px var(--neu-dark),
+            -6px -6px 12px var(--neu-light);
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-neu-business:active {
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+        transform: scale(0.98);
+    }
+
+    .text-sales {
+        color: var(--neu-primary);
+    }
+
+    .text-revenue {
+        color: var(--neu-success);
+    }
+
+    .text-warning {
+        color: var(--neu-warning);
+    }
+
+    .fade-in {
+        animation: fadeIn 0.8s ease-in;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="container-fluid py-4 fade-in">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h2 class="neu-heading">Business Intelligence</h2>
+            <p class="text-muted small mb-0">
+                Welcome, {{ user.first_name|default:user.username }}. Monitoring FY 2026-27 Revenue Streams.
+            </p>
+        </div>
+        <a href="{% url 'business_list' %}" class="btn-neu-business">
+            <i class="bi bi-briefcase-fill me-2"></i> Manage Records
+        </a>
+    </div>
+
+    <!-- Stat Grid -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="neu-stat-card">
+                <div class="stat-icon-circle">
+                    <i class="bi bi-cart-check-fill text-sales fs-4"></i>
+                </div>
+                <span class="stat-label">Total Sales</span>
+                <h2 class="stat-value text-sales mt-2">{{ total_sales }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="neu-stat-card">
+                <div class="stat-icon-circle">
+                    <i class="bi bi-currency-rupee text-revenue fs-4"></i>
+                </div>
+                <span class="stat-label">Total Revenue</span>
+                <h2 class="stat-value text-revenue mt-2">₹{{ total_revenue }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="neu-stat-card">
+                <div class="stat-icon-circle">
+                    <i class="bi bi-box-seam text-warning fs-4"></i>
+                </div>
+                <span class="stat-label">Records</span>
+                <h2 class="stat-value text-warning mt-2">{{ total_sales }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="neu-stat-card">
+                <div class="stat-icon-circle">
+                    <i class="bi bi-cpu text-dark fs-4"></i>
+                </div>
+                <span class="stat-label">Analytics</span>
+                <h2 class="stat-value text-dark mt-2">Active</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Business Insights Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="neu-insights-card">
+                <h5 class="neu-heading mb-4"><i class="bi bi-robot me-2"></i>Smart Business Insights</h5>
+                {% if business_insights %}
+                <div class="row">
+                    {% for insight in business_insights %}
+                    <div class="col-md-6">
+                        <div class="neu-alert">
+                            <i class="bi bi-lightbulb-fill"></i>
+                            <span>{{ insight }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted">No insights available yet. Add sales records to begin analysis.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="neu-chart-container">
+                <h5 class="fw-bold mb-4 text-muted">Revenue Analysis</h5>
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="neu-chart-container">
+                <h5 class="fw-bold mb-4 text-muted">Quantity Sold</h5>
+                <canvas id="quantityChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const productNames = {{ product_names| safe }};
+    const revenueData = {{ revenue_data| safe }};
+    const quantityData = {{ quantity_data| safe }};
+
+    Chart.defaults.color = '#718096';
+    Chart.defaults.font.family = 'Inter, sans-serif';
+
+    new Chart(document.getElementById('revenueChart'), {
+        type: 'bar',
+        data: {
+            labels: productNames,
+            datasets: [{
+                label: 'Revenue (₹)',
+                data: revenueData,
+                backgroundColor: 'rgba(79, 70, 229, 0.6)',
+                borderColor: '#4f46e5',
+                borderWidth: 2,
+                borderRadius: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { display: false } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('quantityChart'), {
+        type: 'line',
+        data: {
+            labels: productNames,
+            datasets: [{
+                label: 'Quantity Sold',
+                data: quantityData,
+                borderColor: '#10b981',
+                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: '#ffffff',
+                pointBorderColor: '#10b981',
+                pointRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { display: false } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+</script>
+{% endblock %}

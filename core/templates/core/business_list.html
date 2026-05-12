@@ -1,0 +1,194 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --neu-bg: #e0e5ec;
+        --neu-light: #ffffff;
+        --neu-dark: #a3b1c6;
+        --neu-primary: #4f46e5;
+        --neu-danger: #ef4444;
+    }
+
+    body {
+        background-color: var(--neu-bg) !important;
+    }
+
+    .neu-heading {
+        color: #4a5568;
+        font-weight: 800;
+        letter-spacing: -1px;
+        text-shadow: 1px 1px 0px var(--neu-light);
+    }
+
+    /* Neumorphic Action Button */
+    .btn-neu-add {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 12px;
+        padding: 10px 25px;
+        font-weight: 700;
+        color: var(--neu-primary);
+        box-shadow: 6px 6px 12px var(--neu-dark),
+            -6px -6px 12px var(--neu-light);
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-neu-add:hover {
+        color: var(--neu-primary);
+        transform: translateY(-2px);
+    }
+
+    .btn-neu-add:active {
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+        transform: scale(0.98);
+    }
+
+    /* Table Container */
+    .neu-table-container {
+        background: var(--neu-bg);
+        border-radius: 30px;
+        padding: 2rem;
+        box-shadow: 20px 20px 60px var(--neu-dark),
+            -20px -20px 60px var(--neu-light);
+        margin-top: 2rem;
+    }
+
+    .table {
+        border-collapse: separate;
+        border-spacing: 0 15px;
+        /* Creates the gap for the row shadows */
+        color: #4a5568;
+    }
+
+    .table thead th {
+        border: none;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        color: #718096;
+        padding: 10px 20px;
+    }
+
+    /* Row as a Neumorphic Card */
+    .table tbody tr {
+        background: var(--neu-bg);
+        box-shadow: 6px 6px 12px var(--neu-dark),
+            -6px -6px 12px var(--neu-light);
+        border-radius: 15px;
+        transition: transform 0.2s ease;
+    }
+
+    .table tbody tr td {
+        border: none;
+        padding: 20px;
+        vertical-align: middle;
+    }
+
+    /* Rounding corners of the row cards */
+    .table tbody tr td:first-child {
+        border-radius: 15px 0 0 15px;
+    }
+
+    .table tbody tr td:last-child {
+        border-radius: 0 15px 15px 0;
+    }
+
+    .table tbody tr:hover {
+        transform: scale(1.01);
+    }
+
+    /* Compact Action Buttons */
+    .btn-action {
+        background: var(--neu-bg);
+        border: none;
+        width: 35px;
+        height: 35px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 3px 3px 6px var(--neu-dark),
+            -3px -3px 6px var(--neu-light);
+        transition: 0.2s;
+        text-decoration: none;
+    }
+
+    .btn-action:active {
+        box-shadow: inset 2px 2px 4px var(--neu-dark),
+            inset -2px -2px 4px var(--neu-light);
+    }
+
+    .price-tag {
+        font-weight: 800;
+        color: #2d3436;
+        padding: 5px 10px;
+        border-radius: 8px;
+        box-shadow: inset 2px 2px 5px var(--neu-dark),
+            inset -2px -2px 5px var(--neu-light);
+    }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4 fade-in">
+    <div>
+        <h2 class="neu-heading mb-1">Business Records</h2>
+        <p class="text-muted small">Transactional ledger for inventory and sales</p>
+    </div>
+    <a href="{% url 'add_business' %}" class="btn-neu-add">
+        <i class="bi bi-plus-square-fill me-2"></i> Add Record
+    </a>
+</div>
+
+<div class="neu-table-container fade-in">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Customer</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Date</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td class="fw-bold text-dark">{{ r.product_name }}</td>
+                    <td>{{ r.customer_name }}</td>
+                    <td>
+                        <span class="badge rounded-pill bg-light text-dark px-3 shadow-sm border">
+                            {{ r.quantity }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="price-tag">₹{{ r.price }}</span>
+                    </td>
+                    <td class="small text-muted">{{ r.date }}</td>
+                    <td class="text-end">
+                        <a href="{% url 'edit_business' r.id %}" class="btn-action me-2" title="Edit">
+                            <i class="bi bi-pencil-square text-warning"></i>
+                        </a>
+                        <a href="{% url 'delete_business' r.id %}" class="btn-action" title="Delete">
+                            <i class="bi bi-trash3-fill text-danger"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if not records %}
+    <div class="text-center py-5">
+        <i class="bi bi-inbox fs-1 text-muted opacity-25"></i>
+        <p class="text-muted mt-2">No business transactions recorded yet.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

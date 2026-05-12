@@ -1,0 +1,310 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --neu-bg: #e0e5ec;
+        --neu-light: #ffffff;
+        --neu-dark: #a3b1c6;
+        --neu-primary: #4f46e5;
+        --neu-warning: #f59e0b;
+        --neu-success: #10b981;
+        --neu-danger: #ef4444;
+        --neu-info: #3b82f6;
+    }
+
+    body {
+        background-color: var(--neu-bg) !important;
+    }
+
+    .neu-heading {
+        color: #4a5568;
+        font-weight: 800;
+        letter-spacing: -1px;
+        text-shadow: 1px 1px 0px var(--neu-light);
+    }
+
+    /* Neumorphic Cards */
+    .neu-card {
+        background: var(--neu-bg);
+        border-radius: 30px;
+        padding: 1.8rem;
+        border: none;
+        box-shadow: 12px 12px 24px var(--neu-dark),
+            -12px -12px 24px var(--neu-light);
+        transition: transform 0.3s ease;
+        height: 100%;
+    }
+
+    .neu-stat-card {
+        text-align: center;
+    }
+
+    .neu-card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Sunken/Inward Shadow */
+    .neu-inset {
+        background: var(--neu-bg);
+        border-radius: 25px;
+        box-shadow: inset 6px 6px 12px var(--neu-dark),
+            inset -6px -6px 12px var(--neu-light);
+    }
+
+    .stat-icon-box {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.2rem;
+        background: var(--neu-bg);
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #718096;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .stat-value {
+        font-size: 2.2rem;
+        font-weight: 900;
+        margin-top: 0.5rem;
+        margin-bottom: 0;
+    }
+
+    /* Action Button */
+    .btn-neu-hospital {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 15px;
+        padding: 14px 35px;
+        font-weight: 700;
+        color: var(--neu-primary);
+        box-shadow: 6px 6px 12px var(--neu-dark),
+            -6px -6px 12px var(--neu-light);
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .btn-neu-hospital:active {
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+        transform: scale(0.98);
+    }
+
+    /* Insight Alerts */
+    .neu-alert {
+        border: none;
+        border-left: 5px solid var(--neu-info);
+        background: var(--neu-bg);
+        border-radius: 15px;
+        box-shadow: 4px 4px 8px var(--neu-dark),
+                   -4px -4px 8px var(--neu-light);
+        color: #4a5568;
+        font-weight: 500;
+    }
+
+    .text-patients { color: var(--neu-primary); }
+    .text-pending { color: var(--neu-warning); }
+    .text-completed { color: var(--neu-success); }
+    .text-cancelled { color: var(--neu-danger); }
+</style>
+
+<div class="fade-in">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-end mb-5">
+        <div>
+            <h2 class="neu-heading mb-1">Hospital Care Dashboard</h2>
+            <p class="text-muted small mb-0">
+                Welcome, <strong>{{ user.first_name|default:user.username }}</strong>. Real-time diagnostic data enabled.
+            </p>
+        </div>
+        <a href="{% url 'hospital_list' %}" class="btn-neu-hospital">
+            <i class="bi bi-medical-front me-2"></i> Manage Records
+        </a>
+    </div>
+
+    <!-- Stat Cards Grid -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="neu-card neu-stat-card">
+                <div class="stat-icon-box">
+                    <i class="bi bi-people-fill text-patients fs-4"></i>
+                </div>
+                <span class="stat-label">Total Patients</span>
+                <h2 class="stat-value text-patients">{{ total_patients }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="neu-card neu-stat-card">
+                <div class="stat-icon-box">
+                    <i class="bi bi-clock-history text-pending fs-4"></i>
+                </div>
+                <span class="stat-label">Pending</span>
+                <h2 class="stat-value text-pending">{{ pending_appointments }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="neu-card neu-stat-card">
+                <div class="stat-icon-box">
+                    <i class="bi bi-check-all text-completed fs-4"></i>
+                </div>
+                <span class="stat-label">Completed</span>
+                <h2 class="stat-value text-completed">{{ completed_appointments }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="neu-card neu-stat-card">
+                <div class="stat-icon-box">
+                    <i class="bi bi-x-circle text-cancelled fs-4"></i>
+                </div>
+                <span class="stat-label">Cancelled</span>
+                <h2 class="stat-value text-cancelled">{{ cancelled_appointments }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Insights Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="neu-card">
+                <h5 class="fw-bold mb-4 text-muted"><i class="bi bi-robot me-2"></i>AI Hospital Insights</h5>
+                {% if hospital_insights %}
+                    <div class="row g-3">
+                        {% for insight in hospital_insights %}
+                        <div class="col-md-6">
+                            <div class="alert neu-alert mb-0">
+                                {{ insight }}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="neu-inset p-4 text-center">
+                        <p class="text-muted mb-0">No insights available yet. Add more patient data to trigger AI analysis.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="neu-card">
+                <h5 class="fw-bold mb-4 text-muted">Appointment Status</h5>
+                <div class="p-3">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="neu-card">
+                <h5 class="fw-bold mb-4 text-muted">Disease Distribution</h5>
+                <div class="p-3">
+                    <canvas id="diseaseChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Message Sunken Box -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="neu-inset p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-shield-check text-primary fs-4"></i>
+                    <p class="mb-0 small text-muted">
+                        <strong>Encrypted Node:</strong> Analytics are generated from local records. Data synchronization is active.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const neuColors = {
+        primary: '#4f46e5',
+        warning: '#f59e0b',
+        success: '#10b981',
+        danger: '#ef4444',
+        dark: '#a3b1c6'
+    };
+
+    const pending = {{ pending_appointments }};
+    const completed = {{ completed_appointments }};
+    const cancelled = {{ cancelled_appointments }};
+
+    const diseaseLabels = {{ disease_labels|safe }};
+    const diseaseData = {{ disease_data|safe }};
+
+    // Status Doughnut Chart
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Pending', 'Completed', 'Cancelled'],
+            datasets: [{
+                data: [pending, completed, cancelled],
+                backgroundColor: [neuColors.warning, neuColors.success, neuColors.danger],
+                borderColor: 'transparent',
+                hoverOffset: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+
+    // Disease Bar Chart
+    new Chart(document.getElementById('diseaseChart'), {
+        type: 'bar',
+        data: {
+            labels: diseaseLabels,
+            datasets: [{
+                label: 'Number of Patients',
+                data: diseaseData,
+                backgroundColor: neuColors.primary,
+                borderRadius: 10,
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { display: false },
+                    ticks: { precision: 0 }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            },
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+</script>
+{% endblock %}

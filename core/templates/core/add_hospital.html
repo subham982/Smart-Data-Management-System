@@ -1,0 +1,208 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --neu-bg: #e0e5ec;
+        --neu-light: #ffffff;
+        --neu-dark: #a3b1c6;
+        --neu-primary: #4f46e5;
+    }
+
+    body {
+        background-color: var(--neu-bg) !important;
+    }
+
+    /* Soft Neumorphic Card */
+    .neu-card {
+        background: var(--neu-bg);
+        border-radius: 40px;
+        border: none;
+        box-shadow: 20px 20px 60px var(--neu-dark),
+            -20px -20px 60px var(--neu-light);
+        padding: 50px;
+    }
+
+    /* Labels */
+    .neu-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #718096;
+        margin-left: 10px;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* Inset Input Containers */
+    .neu-input-wrapper {
+        background: var(--neu-bg);
+        border-radius: 15px;
+        box-shadow: inset 6px 6px 12px var(--neu-dark),
+            inset -6px -6px 12px var(--neu-light);
+        display: flex;
+        align-items: center;
+        padding: 5px 15px;
+        margin-bottom: 25px;
+        transition: 0.3s;
+    }
+
+    .neu-input-wrapper i {
+        color: var(--neu-primary);
+        margin-right: 12px;
+        font-size: 1.1rem;
+    }
+
+    .neu-field {
+        background: transparent;
+        border: none;
+        width: 100%;
+        padding: 10px;
+        color: #4a5568;
+        font-weight: 500;
+    }
+
+    .neu-field:focus {
+        outline: none;
+    }
+
+    /* Select box arrow fix */
+    select.neu-field {
+        appearance: none;
+        cursor: pointer;
+    }
+
+    /* Action Button */
+    .btn-neu-save {
+        background: var(--neu-bg);
+        border: none;
+        border-radius: 15px;
+        padding: 16px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--neu-primary);
+        box-shadow: 6px 6px 12px var(--neu-dark),
+            -6px -6px 12px var(--neu-light);
+        transition: all 0.2s ease;
+        margin-top: 10px;
+    }
+
+    .btn-neu-save:active {
+        box-shadow: inset 4px 4px 8px var(--neu-dark),
+            inset -4px -4px 8px var(--neu-light);
+        transform: scale(0.98);
+    }
+
+    .back-btn {
+        color: #718096;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 25px;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        color: var(--neu-primary);
+    }
+</style>
+
+<div class="row justify-content-center align-items-center" style="min-height: 85vh;">
+    <div class="col-md-9 col-lg-7">
+
+        <a href="{% url 'hospital_list' %}" class="back-btn fade-in">
+            <i class="bi bi-arrow-left-circle"></i> Return to Medical Index
+        </a>
+
+        <div class="card neu-card fade-in">
+            <div class="text-center mb-5">
+                <h3 class="fw-bold" style="color: #4a5568; letter-spacing: -1px;">New Patient Admission</h3>
+                <p class="text-muted small">Indexing clinical data into the Hospital Management Node</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="row">
+                    <!-- Name -->
+                    <div class="col-12">
+                        <label class="neu-label">Full Patient Name</label>
+                        <div class="neu-input-wrapper">
+                            <i class="bi bi-person-heart"></i>
+                            <input type="text" name="patient_name" class="neu-field" placeholder="John Doe" required>
+                        </div>
+                    </div>
+
+                    <!-- Age & Gender -->
+                    <div class="col-md-6">
+                        <label class="neu-label">Age</label>
+                        <div class="neu-input-wrapper">
+                            <i class="bi bi-calendar3"></i>
+                            <input type="number" name="age" class="neu-field" placeholder="Years" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="neu-label">Gender Identity</label>
+                        <div class="neu-input-wrapper">
+                            <i class="bi bi-gender-ambiguous"></i>
+                            <select name="gender" class="neu-field" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Disease -->
+                    <div class="col-12">
+                        <label class="neu-label">Diagnosis / Reason for Visit</label>
+                        <div class="neu-input-wrapper">
+                            <i class="bi bi-thermometer-half"></i>
+                            <input type="text" name="disease" class="neu-field"
+                                placeholder="Describe symptoms or diagnosis" required>
+                        </div>
+                    </div>
+
+                    <!-- Doctor & Date -->
+                    <div class="col-md-6">
+                        <label class="neu-label">Assigned Doctor</label>
+                        <div class="neu-input-wrapper">
+                            <i class="bi bi-stethoscope"></i>
+                            <input type="text" name="doctor_name" class="neu-field" placeholder="Dr. Smith" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="neu-label">Appointment Date</label>
+                        <div class="neu-input-wrapper">
+                            <i class="bi bi-clock-history"></i>
+                            <input type="date" name="appointment_date" class="neu-field" required>
+                        </div>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="col-12">
+                        <label class="neu-label">Admission Status</label>
+                        <div class="neu-input-wrapper">
+                            <i class="bi bi-activity"></i>
+                            <select name="status" class="neu-field">
+                                <option value="Pending">Pending</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-neu-save w-100">
+                    Submit Record to Registry
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
